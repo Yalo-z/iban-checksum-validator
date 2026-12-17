@@ -11,6 +11,7 @@ for (let i = 0; i < 26; i++) {
 }
 
 function run(buf: Buffer): Buffer {
+  const val = VAL;
   const chunks: Buffer[] = [];
   let out = Buffer.allocUnsafe(1 << 20);
   let o = 0;
@@ -25,7 +26,7 @@ function run(buf: Buffer): Buffer {
     let bad = false;
     let i = pos;
     for (; i < len; i++) {
-      const v = VAL[buf[i]];
+      const v = val[buf[i]];
       if (v === -1) continue;
       if (buf[i] === 10) break;
       if (v === -2 || count === 34) {
@@ -63,7 +64,7 @@ function run(buf: Buffer): Buffer {
         let a = 88;
         let b = 88;
         for (let j = pos; j < len && buf[j] !== 10 && seen < 2; j++) {
-          const v = VAL[buf[j]];
+          const v = val[buf[j]];
           if (v === -1) continue;
           if (v < 10) break;
           if (seen === 0) a = v + 55;
